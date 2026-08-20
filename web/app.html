@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PermitPulse</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .rollup-table{ width: 100%; border-collapse: collapse; font-size: 14px; }
+  .rollup-table th, .rollup-table td{ text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line, rgba(120,120,120,0.2)); }
+  .rollup-table td.num, .rollup-table th.num{ text-align: right; }
+  .rollup-table th{ font-weight: 600; color: var(--ink-soft, #666); }
+  .advisor-form{ display: flex; flex-direction: column; gap: 12px; }
+  .advisor-textarea{ width: 100%; min-height: 88px; resize: vertical; font: inherit; font-size: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line, rgba(120,120,120,0.25)); background: transparent; color: inherit; box-sizing: border-box; }
+  .advisor-actions{ display: flex; align-items: center; gap: 12px; }
+  .advisor-answer{ white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+  .advisor-matches{ margin: 14px 0 0; padding-left: 20px; font-size: 13px; color: var(--ink-soft, #666); }
+  .advisor-resources{ margin: 14px 0 0; }
+  .advisor-resources ul{ margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
+  .advisor-resources a{ color: var(--accent, #1c6e8c); }
+  .city-select{ display: flex; gap: 8px; margin: 4px 0 20px; }
+  .city-btn{ font: inherit; font-size: 13px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line, rgba(120,120,120,0.3)); background: transparent; color: inherit; cursor: pointer; }
+  .city-btn[aria-pressed="true"]{ background: var(--accent, #1c6e8c); border-color: var(--accent, #1c6e8c); color: #fff; }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="app.html" aria-label="PermitPulse home">PermitPulse<span class="dot"></span></a>
+  </header>
+  <main class="stage">
+    <section class="hero">
+      <p class="eyebrow">Construction activity by neighborhood</p>
+      <h1 class="display" id="hero-title">Chicago building permits, by community area.</h1>
+      <p class="hero-copy">Permit counts, reported cost (where the city's dataset has one), and top permit type per area, computed from a cached snapshot of each city's real building-permit open data. PermitPulse only covers cities we've individually verified -- not the whole US.</p>
+    </section>
+    <div class="city-select" id="city-select" role="group" aria-label="Choose a city">
+      <button type="button" class="city-btn" data-city="chicago" aria-pressed="true">Chicago</button>
+      <button type="button" class="city-btn" data-city="nyc" aria-pressed="false">New York City</button>
+      <button type="button" class="city-btn" data-city="greenwood_in" aria-pressed="false">Greenwood, IN</button>
+    </div>
+    <section id="rollups-state"></section>
+    <section id="rollups-result"></section>
+    <section class="glass state-panel">
+      <h2>Ask about your project</h2>
+      <p>Describe what you're planning in plain English -- PermitPulse looks for similar real permits in the cached snapshot and grounds an answer in them plus verified Chicago DOB facts.</p>
+      <form id="advisor-form" class="advisor-form">
+        <textarea id="advisor-question" class="advisor-textarea" placeholder="e.g. I want to build a deck in my backyard"></textarea>
+        <div class="advisor-actions">
+          <button type="submit" id="advisor-submit" class="detail-btn">Ask</button>
+        </div>
+      </form>
+      <div id="advisor-result"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
